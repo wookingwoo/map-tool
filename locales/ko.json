@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "맵툴",
+    "NSLocationWhenInUseUsageDescription": "지도에 내 위치를 표시하는 데 사용합니다."
+  },
+  "android": { "app_name": "맵툴" }
+}
