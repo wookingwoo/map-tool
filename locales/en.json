@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Maptool",
+    "NSLocationWhenInUseUsageDescription": "Your location is used to show where you are on the map."
+  },
+  "android": { "app_name": "Maptool" }
+}

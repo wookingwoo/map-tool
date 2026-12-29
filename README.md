@@ -1,5 +1,55 @@
-# wookingwoo-maptool
+# Maptool
 
-위도, 경도, 도로명/지번 주소 찾기: https://maptool.wookingwoo.com/
+지도를 눌러 전 세계 어디든 주소와 좌표를 찾고 복사하는 서비스입니다. 웹사이트, 안드로이드 앱, 아이폰 앱을 코드 하나로 만듭니다.
 
-전국 초중고교 지도: https://maptool.wookingwoo.com/maptool/school/
+- 한국은 네이버 지도, 나머지 나라는 OpenStreetMap 지도로 보여줍니다.
+- 주소, 장소 이름, 좌표로 검색합니다. 좌표는 `37.5665, 126.978`이나 `37°33'59"N 126°58'41"E` 형식을 모두 읽습니다.
+- 한국 주소는 도로명, 지번, 영문을 함께 보여줍니다.
+- 한국어와 영어를 지원합니다.
+- 직접 운영하는 서버가 없습니다.
+
+## 시작하기
+
+Node.js 22 이상이 필요합니다.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
+
+```bash
+npm run web
+```
+
+키가 없어도 세계 지도와 좌표 기능은 동작합니다. 네이버 지도, 주소, 장소 검색에는 `.env.local`에 키를 넣어야 합니다. 키 발급 방법은 [배포 문서](docs/release.md)에 있습니다.
+
+앱은 네이티브 지도를 쓰기 때문에 Expo Go에서는 실행되지 않습니다. `npm run android` 또는 `npm run ios`로 개발용 앱을 빌드합니다. 각각 Android Studio와 Xcode가 필요합니다.
+
+## 명령어
+
+| 명령어                           | 하는 일                                   |
+| -------------------------------- | ----------------------------------------- |
+| `npm run web`                    | 웹사이트를 개발 모드로 실행               |
+| `npm run android`, `npm run ios` | 앱을 빌드해서 기기나 에뮬레이터에서 실행  |
+| `npm run build:web`              | 배포할 웹사이트를 `dist/`에 생성          |
+| `npm run check`                  | 타입, 코드 규칙, 서식, 테스트를 모두 검사 |
+
+## 문서
+
+- [구조](docs/architecture.md): 지도 전환, 주소 조회, 키 보호 방식
+- [배포](docs/release.md): 키 발급, 웹 배포, 앱 출시 순서
+
+## 언어 추가하기
+
+1. `src/i18n/messages/en.ts`를 복사해 새 언어 파일을 만들고 번역합니다.
+2. `src/i18n/locales.ts`의 `messages`에 한 줄을 추가합니다.
+3. `locales/`에 앱 이름과 위치 권한 문구를 추가하고 `app.config.ts`의 `locales`에 연결합니다.
+
+빠진 문구가 있으면 `npm run typecheck`가 알려줍니다. 주소와 `/언어` 페이지는 자동으로 생깁니다.
+
+## 브랜치
+
+git flow를 씁니다. 작업은 `feature/*`에서 하고 `dev`로 PR을 보냅니다. 출시할 때 `release/*`를 거쳐 `main`에 합치고 버전 태그를 붙입니다. 예전 이력을 남기기 위해 스쿼시하지 않고 머지 커밋으로 합칩니다.
